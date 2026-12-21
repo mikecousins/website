@@ -1,5 +1,6 @@
 {
-  "include": [".astro/types.d.ts", "**/*.ts", "**/*.tsx"],
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ES2019"],
     "isolatedModules": true,
