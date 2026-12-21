@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const projects = await getCollection('projects');
-const project = projects.find(p => p.id.replace('.mdx', '') === slug);
+const project = projects.find((p) => p.id.replace('.mdx', '') === slug);
 
 if (!project) {
   return Astro.redirect('/404');

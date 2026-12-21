@@ -15,20 +15,15 @@ const navLinks = [
 ---
 
 <HomeLayout>
-  <main
-    class="relative h-svh w-screen overflow-hidden bg-ink-950 text-ink-100"
-  >
+  <main class="relative h-svh w-screen overflow-hidden bg-ink-950 text-ink-100">
     {/* The architectural block: orange vertical band, anchored right. */}
     <div
       class="absolute inset-y-0 right-0 w-full sm:w-[42%] bg-flare-500 top-[62svh] sm:top-0"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
 
     {/* Portrait crop inside the orange band. Larger, full-bleed of the band, treated as architectural plate. */}
-    <div
-      class="absolute right-0 top-[65svh] sm:top-[14svh] aspect-[3/4] h-[35svh] sm:h-[64svh] w-auto overflow-hidden"
-    >
+    <div class="absolute right-0 top-[65svh] sm:top-[14svh] aspect-[3/4] h-[35svh] sm:h-[64svh] w-auto overflow-hidden">
       <Image
         src={portraitImage}
         alt="Mike, mid-powder, somewhere west of Calgary."
@@ -40,8 +35,7 @@ const navLinks = [
       <div
         class="absolute inset-0 bg-flare-500 mix-blend-color opacity-85"
         aria-hidden="true"
-      >
-      </div>
+      ></div>
     </div>
 
     {/* The name as architecture. Two stacked monumental lines.
@@ -51,33 +45,29 @@ const navLinks = [
       class="absolute left-[clamp(0.75rem,4vw,4rem)] top-[clamp(7svh,8svh,11svh)] sm:top-[clamp(14svh,18svh,22svh)] font-display font-extrabold type-architecture text-ink-50 select-none pointer-events-none z-10"
       style="font-size: clamp(4.5rem, min(19vw, 32svh), 24rem)"
     >
-      <span class="block">mike<span class="text-flare-500">.</span></span>
-      <span class="block translate-x-[0.18em] -mt-[0.14em]"
-        >cousins<span class="text-flare-500">.</span></span
-      >
+      <span class="block">
+        mike<span class="text-flare-500">.</span>
+      </span>
+      <span class="block translate-x-[0.18em] -mt-[0.14em]">
+        cousins<span class="text-flare-500">.</span>
+      </span>
     </h1>
 
     {/* Top-left marginalia: place and coordinates. */}
-    <div
-      class="absolute top-[3svh] left-[clamp(0.75rem,4vw,4rem)] small-caps text-[10px] sm:text-xs text-ink-300 z-20"
-    >
+    <div class="absolute top-[3svh] left-[clamp(0.75rem,4vw,4rem)] small-caps text-[10px] sm:text-xs text-ink-300 z-20">
       <span class="text-flare-400">◊</span> Calgary
       <span class="hidden sm:inline">· 51.0°N · 114.0°W</span>
     </div>
 
     {/* Top-right marginalia: role kicker, sits inside the orange band on desktop. */}
-    <div
-      class="absolute top-[3svh] right-[clamp(0.75rem,4vw,4rem)] text-right small-caps text-[10px] sm:text-xs leading-relaxed z-20 text-ink-300 sm:text-ink-950/85"
-    >
+    <div class="absolute top-[3svh] right-[clamp(0.75rem,4vw,4rem)] text-right small-caps text-[10px] sm:text-xs leading-relaxed z-20 text-ink-300 sm:text-ink-950/85">
       <div>Architect.</div>
       <div>Developer.</div>
       <div>Fractional CTO.</div>
     </div>
 
     {/* Supporting sentence on mobile only. Sits between the name and the orange band. */}
-    <p
-      class="absolute left-[clamp(0.75rem,4vw,4rem)] top-[34svh] max-w-[28ch] text-base leading-snug text-ink-200 z-20 sm:hidden"
-    >
+    <p class="absolute left-[clamp(0.75rem,4vw,4rem)] top-[34svh] max-w-[28ch] text-base leading-snug text-ink-200 z-20 sm:hidden">
       Twenty-plus years building software. Early-stage startup junkie,
       fractional CTO, contract mercenary. Calgary based, mostly reachable.
     </p>
@@ -85,46 +75,36 @@ const navLinks = [
     {/* Bottom-left info column: bio · tenure stamp · primary nav.
         On mobile the stack sits on the orange band (paragraph is rendered above);
         on desktop the bio joins the stack so it never collides with the headline. */}
-    <div
-      class="absolute bottom-[3svh] left-[clamp(0.75rem,4vw,4rem)] z-20 flex flex-col gap-3 sm:gap-5 max-w-[55vw] sm:max-w-none"
-    >
-      <p
-        class="hidden sm:block max-w-[36ch] text-base leading-snug text-ink-200"
-      >
+    <div class="absolute bottom-[3svh] left-[clamp(0.75rem,4vw,4rem)] z-20 flex flex-col gap-3 sm:gap-5 max-w-[55vw] sm:max-w-none">
+      <p class="hidden sm:block max-w-[36ch] text-base leading-snug text-ink-200">
         Twenty-plus years building software. Early-stage startup junkie,
         fractional CTO, contract mercenary. Calgary based, mostly reachable.
       </p>
       <div class="small-caps text-[10px] text-ink-950/70 sm:text-ink-400">
-        <span class="text-ink-950/60 sm:text-flare-400">▸</span> Practicing since
-        2003
+        <span class="text-ink-950/60 sm:text-flare-400">▸</span> Practicing
+        since 2003
       </div>
       <nav aria-label="Primary">
-        <ul
-          class="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-ink-950 sm:text-ink-100"
-        >
-          {
-            navLinks.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  class="group inline-flex items-baseline gap-1 transition-colors hover:text-ink-950/60 focus-visible:text-ink-950/60 sm:hover:text-flare-400 sm:focus-visible:text-flare-400 focus-visible:outline-2 focus-visible:outline-ink-950 sm:focus-visible:outline-flare-400 focus-visible:outline-offset-4"
-                >
-                  <span class="text-ink-950/70 sm:text-flare-500 group-hover:text-ink-950/40 sm:group-hover:text-flare-300">
-                    /
-                  </span>
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-ink-950 sm:text-ink-100">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="group inline-flex items-baseline gap-1 transition-colors hover:text-ink-950/60 focus-visible:text-ink-950/60 sm:hover:text-flare-400 sm:focus-visible:text-flare-400 focus-visible:outline-2 focus-visible:outline-ink-950 sm:focus-visible:outline-flare-400 focus-visible:outline-offset-4"
+              >
+                <span class="text-ink-950/70 sm:text-flare-500 group-hover:text-ink-950/40 sm:group-hover:text-flare-300">
+                  /
+                </span>
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
 
     {/* Bottom-right: social icons, sit on the orange (so dark) on desktop, dark grey on mobile. */}
-    <div
-      class="absolute bottom-[3svh] right-[clamp(0.75rem,4vw,4rem)] z-20 flex items-center gap-5"
-    >
+    <div class="absolute bottom-[3svh] right-[clamp(0.75rem,4vw,4rem)] z-20 flex items-center gap-5">
       <a
         href="https://github.com/mikecousins"
         aria-label="GitHub"
