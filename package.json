@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "start": "astro preview",
     "format": "oxfmt",
-    "lint": "oxlint src"
+    "lint": "oxlint src",
+    "typecheck": "astro sync && tsc --noEmit"
   },
   "dependencies": {
     "@astrojs/mdx": "8.2.1",
