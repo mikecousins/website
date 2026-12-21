@@ -12,8 +12,18 @@ const description =
   'A diary of a cancer journey, kept in the order it happened — from first symptoms through diagnosis, chemo, and the years after.';
 
 const months = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 const formatShortDate = (d: Date) =>
   `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
@@ -54,34 +64,32 @@ const formatShortDate = (d: Date) =>
     </p>
 
     <ol class="flex flex-col">
-      {
-        sortedPosts.map((post, index) => {
-          const slug = post.id.replace('.md', '');
-          return (
-            <li class="border-t border-ink-800 first:border-t-0">
-              <a
-                href={`/posts/${slug}`}
-                class="group flex flex-col gap-1 py-5 transition-colors hover:bg-ink-900/40 focus-visible:bg-ink-900/40 focus-visible:outline-2 focus-visible:outline-flare-400 focus-visible:outline-offset-[-2px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6"
+      {sortedPosts.map((post, index) => {
+        const slug = post.id.replace('.md', '');
+        return (
+          <li class="border-t border-ink-800 first:border-t-0">
+            <a
+              href={`/posts/${slug}`}
+              class="group flex flex-col gap-1 py-5 transition-colors hover:bg-ink-900/40 focus-visible:bg-ink-900/40 focus-visible:outline-2 focus-visible:outline-flare-400 focus-visible:outline-offset-[-2px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6"
+            >
+              <div class="flex items-baseline gap-4">
+                <span class="small-caps text-[10px] tabular-nums text-ink-500">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="text-base font-medium text-ink-100 transition-colors group-hover:text-flare-400 sm:text-lg">
+                  {post.data.meta.title}
+                </span>
+              </div>
+              <time
+                datetime={post.data.meta.date.toISOString()}
+                class="small-caps shrink-0 pl-8 text-[10px] tabular-nums text-ink-400 sm:pl-0"
               >
-                <div class="flex items-baseline gap-4">
-                  <span class="small-caps text-[10px] tabular-nums text-ink-500">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span class="text-base font-medium text-ink-100 transition-colors group-hover:text-flare-400 sm:text-lg">
-                    {post.data.meta.title}
-                  </span>
-                </div>
-                <time
-                  datetime={post.data.meta.date.toISOString()}
-                  class="small-caps shrink-0 pl-8 text-[10px] tabular-nums text-ink-400 sm:pl-0"
-                >
-                  {formatShortDate(post.data.meta.date)}
-                </time>
-              </a>
-            </li>
-          );
-        })
-      }
+                {formatShortDate(post.data.meta.date)}
+              </time>
+            </a>
+          </li>
+        );
+      })}
     </ol>
   </section>
 </BaseLayout>

@@ -22,9 +22,7 @@ export async function getStaticPaths() {
       post,
       prev: i > 0 ? toNav(sortedPosts[i - 1], i - 1) : null,
       next:
-        i < sortedPosts.length - 1
-          ? toNav(sortedPosts[i + 1], i + 1)
-          : null,
+        i < sortedPosts.length - 1 ? toNav(sortedPosts[i + 1], i + 1) : null,
     },
   }));
 }

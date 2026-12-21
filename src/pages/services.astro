@@ -7,7 +7,7 @@ const services = [
   {
     number: '01',
     title: 'Technical Co-founder',
-    body: "I have been a technical co-founder for multiple companies. I can help you get your idea off the ground, build a team, and scale your technology as your company grows.",
+    body: 'I have been a technical co-founder for multiple companies. I can help you get your idea off the ground, build a team, and scale your technology as your company grows.',
   },
   {
     number: '02',
@@ -22,7 +22,7 @@ const services = [
   {
     number: '04',
     title: 'Technical Consulting',
-    body: "Other technical needs? I can help. I can do a lot of things myself and I have a large network of technical professionals I can bring in for whatever you need.",
+    body: 'Other technical needs? I can help. I can do a lot of things myself and I have a large network of technical professionals I can bring in for whatever you need.',
   },
 ];
 ---
@@ -60,42 +60,43 @@ const services = [
     <p class="mb-20 max-w-[58ch] text-lg leading-snug text-ink-200">
       Contract software development, technical co-founder, fractional CTO
       engagements, technical consulting. Twenty-plus years across
-      telecommunications, oil and gas, healthcare, finance, energy. See <StyledLink
-        href="/projects">the projects</StyledLink
-      > for what that's looked like in practice.
+      telecommunications, oil and gas, healthcare, finance, energy. See{' '}
+      <StyledLink href="/projects">the projects</StyledLink> for what that's
+      looked like in practice.
     </p>
 
     <ol class="grid gap-12 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-20">
-      {
-        services.map((service) => (
-          <li class="flex flex-col gap-4">
-            <div class="flex items-baseline gap-6">
-              <span
-                class="font-extrabold text-flare-500 tabular-nums"
-                style="font-family: var(--font-architecture); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.9"
-              >
-                {service.number}
-              </span>
-              <h2
-                class="text-2xl font-bold tracking-tight text-ink-50 sm:text-3xl"
-                style="font-family: var(--font-architecture)"
-              >
-                {service.title}
-              </h2>
-            </div>
-            <p class="max-w-[48ch] text-base leading-relaxed text-ink-200">
-              {service.body}
-            </p>
-          </li>
-        ))
-      }
+      {services.map((service) => (
+        <li class="flex flex-col gap-4">
+          <div class="flex items-baseline gap-6">
+            <span
+              class="font-extrabold text-flare-500 tabular-nums"
+              style="
+                font-family: var(--font-architecture);
+                font-size: clamp(2.5rem, 5vw, 4rem);
+                line-height: 0.9;
+              "
+            >
+              {service.number}
+            </span>
+            <h2
+              class="text-2xl font-bold tracking-tight text-ink-50 sm:text-3xl"
+              style="font-family: var(--font-architecture)"
+            >
+              {service.title}
+            </h2>
+          </div>
+          <p class="max-w-[48ch] text-base leading-relaxed text-ink-200">
+            {service.body}
+          </p>
+        </li>
+      ))}
     </ol>
 
     <div class="mt-24 border-t border-ink-800 pt-12 sm:mt-32">
       <p class="max-w-[58ch] text-lg leading-snug text-ink-200">
-        Want to work together? Various ways to reach me on the <StyledLink
-          href="/about">about page</StyledLink
-        >.
+        Want to work together? Various ways to reach me on the{' '}
+        <StyledLink href="/about">about page</StyledLink>.
       </p>
     </div>
   </section>
